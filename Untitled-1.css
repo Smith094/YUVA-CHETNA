@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Yuva Chetna Participation</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================
+           1. GLOBAL VARIABLES
+           ========================================= */
+        :root {
+            --gradient-primary: linear-gradient(135deg, #ff6b00, #ff8c00);
+            --gradient-secondary: linear-gradient(135deg, #1a1a1a, #434343);
+            --gradient-text: linear-gradient(45deg, #ff6b00, #2d2d2d);
+            --cert-blue: #1a1a1a;   
+            --cert-orange: #ff6b00; 
+            --bg-off-white: #f8f9fa; 
+            --shadow-soft: 0 10px 40px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-off-white);
+            overflow-x: hidden;
+            color: #333;
+            display: flex; flex-direction: column;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* =========================================
+           2. BACKGROUND
+           ========================================= */
+        .background-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2; overflow: hidden; background: var(--bg-off-white);
+        }
+        .blob { position: absolute; filter: blur(80px); opacity: 0.4; animation: drift 15s infinite alternate ease-in-out; }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #ff6b00; }
+        .blob-2 { bottom: -10%; right: -10%; width: 60vw; height: 60vw; background: #2d2d2d; animation-delay: -5s; opacity: 0.15; }
+        .blob-3 { top: 40%; left: 30%; width: 40vw; height: 40vw; background: #e0e0e0; animation-delay: -10s; }
+        @keyframes drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, 50px) scale(1.1); } }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .hero-section {
+            min-height: 100vh; width: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; position: relative; z-index: 1; padding: 20px; box-sizing: border-box;
+        }
+
+        .hero-glass-card {
+            background: rgba(255, 255, 255, 0.90); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 25px;
+            animation: floatCard 6s ease-in-out infinite;
+            max-width: 90%;
+            width: auto;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hero-glass-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        @keyframes floatCard { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+        .hero-logo { 
+            width: 180px; 
+            height: auto; 
+            display: block; 
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); 
+        }
+        .hero-logo:hover { 
+            transform: rotate(360deg) scale(1.2); 
+            filter: drop-shadow(0 10px 20px rgba(255, 107, 0, 0.4)); 
+        }
+        
+        .hero-title { 
+            font-size: 3.5rem; 
+            font-weight: 800; 
+            background: var(--gradient-secondary); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            margin: 15px 0; 
+            line-height: 1.1; 
+            opacity: 0; 
+            animation: slideUpFade 1s forwards 0.5s; 
+            transition: all 0.3s ease; 
+        }
+        .hero-title:hover { 
+            transform: scale(1.05); 
+            letter-spacing: 2px; 
+        }
+        
+        .hero-subtitle { 
+            font-size: 1.2rem; 
+            color: #555; 
+            opacity: 0; 
+            animation: slideUpFade 1s forwards 0.8s, pulse 2s infinite 2s; 
+            letter-spacing: 1px; 
+        }
+        
+        .scroll-down-btn { 
+            margin-top: 50px; 
+            width: 36px; 
+            height: 56px; 
+            border: 2px solid #1a1a1a; 
+            border-radius: 30px; 
+            position: relative; 
+            cursor: pointer; 
+            opacity: 0; 
+            animation: fadeIn 1s forwards 2s; 
+        }
+        .scroll-down-btn::before { 
+            content: ''; 
+            width: 6px; 
+            height: 6px; 
+            position: absolute; 
+            top: 10px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: #ff6b00; 
+            border-radius: 50%; 
+            animation: wheel 2s infinite; 
+        }
+        
+        @keyframes wheel { 0% { top: 10px; opacity: 1; } 100% { top: 35px; opacity: 0; } }
+        @keyframes slideUpFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 0.6; } }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+
+        /* =========================================
+           4. MISSION SECTION
+           ========================================= */
+        .mission-spin-container { position: relative; height: 350vh; width: 100%; z-index: 10; }
+        .mission-sticky-wrapper { position: sticky; top: 0; height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; perspective: 1000px; }
+
+        .mission-center-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-radius: 30px; 
+            width: 85vw; max-width: 380px; height: auto; aspect-ratio: 1/1; min-height: 300px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+            border: 1px solid rgba(255,255,255,0.5);
+            z-index: 10; opacity: 0; transform: scale(0.5);
+            position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            transition: opacity 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.4s ease;
+            will-change: transform, opacity;
+        }
+        .mission-center-card:hover {
+            box-shadow: 0 30px 70px rgba(255, 107, 0, 0.15);
+        }
+
+        .about-title { font-size: 2rem; font-weight: 700; color: #1a1a1a; margin-bottom: 15px; }
+        .about-text { font-size: 0.95rem; line-height: 1.6; color: #444; margin-bottom: 10px; }
+        .highlight-text { background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+        .orbit-img {
+            position: absolute; width: 100px; height: 100px;
+            border-radius: 20px; border: 4px solid #ffffff; 
+            background-size: cover; background-position: center; background-repeat: no-repeat;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            z-index: 20; top: 50%; left: 50%;
+            margin-top: -50px; margin-left: -50px;
+            opacity: 0; 
+            transition: transform 0.1s linear, opacity 0.1s linear, box-shadow 0.3s ease, border-color 0.3s ease;
+            will-change: transform, opacity;
+            cursor: pointer;
+        }
+        .orbit-img:hover {
+            border-color: #ff6b00;
+            box-shadow: 0 15px 40px rgba(255, 107, 0, 0.4);
+            z-index: 25;
+        }
+
+        .img-1 { background-image: url('kamakhya.jpeg'); }
+        .img-2 { background-image: url('mahabodhi.jpeg'); }
+        .img-3 { background-image: url('bihu.jpeg'); }
+        .img-4 { background-image: url('litti.jpeg'); }
+        .img-5 { background-image: url('assam_food.jpeg'); }
+        .img-6 { background-image: url('chhath.jpeg'); }
+        .img-7 { background-image: url('assam_collage.jpeg'); }
+        .img-8 { background-image: url('bihar_collage.jpeg'); }
+
+        /* =========================================
+           5. FORM SECTION
+           ========================================= */
+        .form-section { 
+            padding: 60px 20px; 
+            min-height: 40vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            position: relative; 
+            z-index: 1; 
+        }
+        
+        .form-glass-card { 
+            background: rgba(255, 255, 255, 0.85); 
+            backdrop-filter: blur(20px); 
+            -webkit-backdrop-filter: blur(20px); 
+            border-radius: 25px; 
+            padding: 40px; 
+            box-shadow: var(--shadow-soft); 
+            text-align: center; 
+            width: 100%; 
+            max-width: 450px; 
+            border: 1px solid rgba(255,255,255,0.8);
+            animation: fadeInUp 1s ease-out;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .form-glass-card h2 { color: #1a1a1a !important; margin: 0 0 10px 0; font-size: 1.8rem; }
+        
+        input[type="text"] { 
+            padding: 18px 25px; 
+            font-size: 16px; 
+            width: 100%; 
+            box-sizing: border-box; 
+            border: 2px solid #e0e0e0; 
+            background: #fff; 
+            border-radius: 50px; 
+            margin-bottom: 25px; 
+            outline: none; 
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            text-align: center; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        input[type="text"]:focus { 
+            border-color: #ff6b00; 
+            box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.1); 
+            transform: scale(1.02) translateY(-2px); 
+        }
+        
+        button.generate-btn { 
+            padding: 18px 40px; 
+            font-size: 16px; 
+            font-weight: 600; 
+            background: var(--gradient-primary); 
+            color: white; 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.25); 
+            width: 100%; 
+            letter-spacing: 1px; 
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+        button.generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        button.generate-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        button.generate-btn:hover { 
+            transform: translateY(-5px) scale(1.02); 
+            box-shadow: 0 20px 40px rgba(255, 107, 0, 0.4); 
+        }
+        button.generate-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        /* =========================================
+           6. CERTIFICATE SECTION
+           ========================================= */
+        .certificate-wrapper { 
+            width: 100%; 
+            overflow: hidden; 
+            display: flex; 
+            justify-content: center; 
+            padding-bottom: 50px; 
+            opacity: 0; 
+            transition: opacity 0.8s ease;
+        }
+        .certificate-wrapper.show {
+            animation: certificateReveal 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes certificateReveal {
+            0% { opacity: 0; transform: scale(0.8) rotateY(90deg); }
+            100% { opacity: 1; transform: scale(1) rotateY(0deg); }
+        }
+        
+        #certificate-section {
+            width: 1100px; height: 750px; flex-shrink: 0; background-color: #fff; 
+            padding: 50px; box-sizing: border-box;
+            border: 12px solid var(--cert-blue); outline: 5px solid var(--cert-orange); outline-offset: -5px; 
+            position: relative; box-shadow: 0 30px 80px rgba(0,0,0,0.15); 
+            text-align: center; color: var(--cert-blue); display: flex; flex-direction: column; justify-content: center; transform-origin: top center;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        #certificate-section:hover {
+            box-shadow: 0 40px 100px rgba(0,0,0,0.2);
+            transform: translateY(-5px);
+        }
+        
+        .cert-bg-image { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: auto; opacity: 0.15; z-index: 0; pointer-events: none; }
+        .cert-content { position: relative; z-index: 1; padding: 0 40px; }
+        .cert-header-logo { width: 100px; margin-bottom: 10px; }
+        .cert-header { font-family: 'Times New Roman', serif; font-size: 42px; font-weight: bold; color: var(--cert-blue); margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .cert-body { font-family: 'Georgia', serif; font-size: 20px; line-height: 1.6; margin-bottom: 40px; color: #444; max-width: 800px; margin-left: auto; margin-right: auto; }
+        
+        .participant-name { 
+            font-size: 38px; 
+            font-weight: bold; 
+            color: var(--cert-orange); 
+            border-bottom: 3px solid var(--cert-blue); 
+            display: inline-block; 
+            min-width: 350px; 
+            margin: 15px 0; 
+            font-family: 'Great Vibes', cursive, serif; 
+            padding-bottom: 5px;
+            animation: nameGlow 2s ease-in-out infinite;
+        }
+        @keyframes nameGlow {
+            0%, 100% { text-shadow: 0 0 10px rgba(255, 107, 0, 0.3); }
+            50% { text-shadow: 0 0 20px rgba(255, 107, 0, 0.6), 0 0 30px rgba(255, 107, 0, 0.3); }
+        }
+        
+        .cert-footer { margin-top: 50px; font-family: 'Times New Roman', serif; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; max-width: 900px; margin-left: auto; margin-right: auto; }
+        
+        .signature-block { 
+            text-align: center; 
+            flex: 1; 
+            min-width: 140px;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        .signature-block:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+        .certificate-wrapper.show .signature-block {
+            animation: signatureAppear 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        .certificate-wrapper.show .signature-block:nth-child(1) { animation-delay: 0.8s; }
+        .certificate-wrapper.show .signature-block:nth-child(2) { animation-delay: 1s; }
+        .certificate-wrapper.show .signature-block:nth-child(3) { animation-delay: 1.2s; }
+        .certificate-wrapper.show .signature-block:nth-child(4) { animation-delay: 1.4s; }
+        @keyframes signatureAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .signature-img { height: 50px; width: auto; display: block; margin: 0 auto 5px auto; filter: contrast(1.5); }
+        .signature-line { border-top: 2px solid var(--cert-blue); width: 90%; margin: 0 auto 8px auto; }
+        .signatory-name { font-weight: bold; font-size: 14px; color: var(--cert-blue); }
+        .signatory-title { font-size: 12px; color: #666; }
+        .action-buttons { text-align: center; margin-top: -20px; margin-bottom: 50px; display: none; }
+        .print-btn { background-color: var(--cert-blue); font-size: 14px; padding: 15px 40px; color: white; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.1); font-family: 'Poppins', sans-serif; font-weight: 600; letter-spacing: 0.5px; transition: transform 0.2s; }
+        .print-btn:hover { transform: translateY(-2px); }
+        
+        .cert-credits { margin-top: 40px; text-align: center; font-size: 11px; color: #777; font-family: 'Poppins', sans-serif; font-style: italic; width: 100%; }
+
+        /* =========================================
+           7. SITE FOOTER
+           ========================================= */
+        .site-footer { margin-top: auto; text-align: center; padding: 60px 20px; background: #f1f1f1; border-top: 1px solid rgba(0,0,0,0.05); color: #444; }
+        .footer-content { max-width: 700px; margin: 0 auto; }
+        .footer-title { font-size: 1.1rem; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .footer-text { font-size: 0.95rem; line-height: 1.8; margin-bottom: 15px; font-family: 'Poppins', sans-serif; }
+        .footer-text strong { color: #1a1a1a; }
+        .text-link { color: #ff6b00; text-decoration: none; font-weight: 600; display: inline-block; margin-top: 5px; transition: color 0.3s; border-bottom: 1px dotted #ff6b00; }
+        .text-link:hover { color: #1a1a1a; border-bottom: 1px solid #1a1a1a; }
+        .disclaimer { font-size: 0.75rem; color: #888; line-height: 1.6; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 20px; margin-top: 30px; font-style: italic; }
+
+        /* =========================================
+           8. RESPONSIVE MEDIA QUERIES
+           ========================================= */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; margin: 10px 0; }
+            .hero-logo { width: 140px; }
+            .mission-center-card { padding: 25px; }
+            .about-title { font-size: 1.5rem; }
+            .orbit-img { width: 70px; height: 70px; margin-top: -35px; margin-left: -35px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+            .cert-header { font-size: 32px; }
+            .participant-name { font-size: 28px; min-width: 200px; }
+            .cert-body { font-size: 16px; padding: 0 10px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title { font-size: 2rem; }
+            .mission-center-card { width: 90vw; height: auto; aspect-ratio: auto; min-height: 350px; }
+            .cert-credits { font-size: 9px; margin-top: 20px; }
+        }
+
+        /* =========================================
+           9. PRINT STYLES (MOBILE FIX)
+           ========================================= */
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 0;
+            }
+            
+            body, html {
+                margin: 0; padding: 0;
+                min-width: 1200px !important; 
+                width: 1200px !important;
+                height: 100%;
+                background: white;
+                overflow: visible;
+            }
+
+            .background-container, .hero-section, .mission-spin-container, .form-section, .action-buttons, .site-footer { 
+                display: none !important; 
+            }
+            
+            .certificate-wrapper { 
+                visibility: visible;
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+                position: fixed !important;
+                top: 0 !important; 
+                left: 0 !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                margin: 0 !important; 
+                padding: 0 !important;
+                background: white;
+                z-index: 9999;
+                transform: none !important;
+            }
+            
+            #certificate-section { 
+                visibility: visible;
+                width: 1100px !important; 
+                height: 750px !important; 
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                margin: 0 auto !important;
+                transform: scale(0.95) !important; 
+                transform-origin: center center !important;
+                box-shadow: none; 
+                border: 12px solid var(--cert-blue) !important; 
+                outline: 5px solid var(--cert-orange) !important; 
+                outline-offset: -15px !important;
+                padding: 40px; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+                color-adjust: exact;
+                overflow: hidden; 
+                display: flex !important; 
+                flex-direction: column; 
+                justify-content: space-between;
+                position: relative;
+            }
+            
+            .cert-bg-image { 
+                width: 100% !important; 
+                opacity: 0.15 !important; 
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            
+            .cert-content {
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            
+            .cert-header, .participant-name, .signatory-name {
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+            
+            .cert-credits { 
+                position: relative; 
+                margin-top: auto; 
+                width: 100%; 
+                text-align: center;
+                color: #777 !important;
+                bottom: 10px;
+                -webkit-print-color-adjust: exact; 
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="hero-section">
+        <div class="hero-glass-card" id="tiltCard">
+            <img src="logo2.png" alt="Yuva Chetna Logo" class="hero-logo">
+        </div>
+        <h1 class="hero-title">YUWA CHETNA</h1>
+        <div class="hero-subtitle">Welcome to the Movement.</div>
+        <div class="scroll-down-btn" onclick="scrollToMission()"></div>
+    </div>
+
+    <div class="mission-spin-container" id="missionSection">
+        <div class="mission-sticky-wrapper">
+            <div class="orbit-img img-1"></div>
+            <div class="orbit-img img-2"></div>
+            <div class="orbit-img img-3"></div>
+            <div class="orbit-img img-4"></div>
+            <div class="orbit-img img-5"></div>
+            <div class="orbit-img img-6"></div>
+            <div class="orbit-img img-7"></div>
+            <div class="orbit-img img-8"></div>
+
+            <div class="mission-center-card" id="missionCard">
+                <h2 class="about-title">Our Mission</h2>
+                <p class="about-text">
+                    Our group,<span class="highlight-text">YUVA CHETNA</span> is committed to celebrating and promoting our rich cultural heritage while empowering the youth for future endeavors. 
+                </p>
+                <p class="about-text">
+                    We specifically focus on honoring and preserving the vibrant traditions of <span class="highlight-text">Bhojpuri</span> and <span class="highlight-text">Assamese</span> culture, fostering a sense of pride and identity among young people.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-section" id="formSection">
+        <div class="form-glass-card">
+            <h2>Claim Your Certificate</h2>
+            <p style="color: #666; font-size: 0.9rem; margin-bottom: 30px;">Enter your full name below to generate your official certificate of participation.</p>
+            <input type="text" id="participantName" placeholder="e.g. Smith Kanu" autocomplete="off">
+            <button class="generate-btn" onclick="generateCertificate()">Generate Now</button>
+        </div>
+    </div>
+
+    <div class="certificate-wrapper" id="certWrapper">
+        <div id="certificate-section">
+            <img src="BG.png.png" alt="Watermark" class="cert-bg-image">
+            <div class="cert-content">
+                <img src="logo2.png" alt="Logo" class="cert-header-logo">
+                <div class="cert-header">Certificate of Participation</div>
+                <div class="cert-body">
+                    This is to hereby certify that<br>
+                    <span class="participant-name" id="displayName">Participant Name</span><br>
+                    has actively participated in the <strong>Yuva Chetna Program</strong>.<br><br>
+                    This event, held on <strong>21st December 2025</strong>,
